@@ -18,7 +18,7 @@ class ContentCreateUpdateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Content
-        fields = ['id', 'name', 'category', 'subcategories']
+        fields = ['id', 'name', 'release_year', 'category', 'subcategories']
 
     def validate(self, attrs):
         instance = getattr(self, 'instance', None)
@@ -47,6 +47,8 @@ class ContentCreateUpdateSerializer(serializers.ModelSerializer):
             instance.category = validated_data['category']
         if 'name' in validated_data:
             instance.name = validated_data['name']
+        if 'release_year' in validated_data:
+            instance.release_year = validated_data['release_year']
         if 'subcategories' in validated_data:
             instance.subcategories.set(validated_data['subcategories'])
         instance.save()
@@ -56,7 +58,7 @@ class ContentCreateUpdateSerializer(serializers.ModelSerializer):
 class ContentListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Content
-        fields = ['id', 'name']
+        fields = ['id', 'name', 'release_year']
 
 
 class ContentDetailSerializer(serializers.ModelSerializer):
@@ -65,7 +67,7 @@ class ContentDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Content
-        fields = ['id', 'name', 'category', 'subcategories']
+        fields = ['id', 'name', 'release_year', 'category', 'subcategories']
 
 
 class ViewingDetailSerializer(serializers.ModelSerializer):
@@ -84,7 +86,7 @@ class ContentWithViewingsSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Content
-        fields = ['id', 'name', 'category',
+        fields = ['id', 'name', 'release_year', 'category',
                   'subcategories', 'viewing', 'views']
 
     def get_viewing(self, obj):
@@ -102,7 +104,8 @@ class ContentFilterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Content
-        fields = ['id', 'name', 'category', 'subcategories', 'persons']
+        fields = ['id', 'name', 'release_year', 'category',
+                  'subcategories', 'persons']
 
     def get_persons(self, obj):
         viewings = Viewing.objects.filter(content=obj)
